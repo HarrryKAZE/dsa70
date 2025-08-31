@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Must-Know Problems</title>
+    <style>
+        :root {
+            /* Dark Mode colors (default) */
+            --bg-color: #181a1b;
+            --text-color: #e0e0e0;
+            --header-color: #7ecfff;
+            --table-bg-color: #23272b;
+            --table-header-bg: #222e3c;
+            --table-border-color: #333;
+            --hover-bg-color: #2c3136;
+            --link-color: #7ecfff;
+            --link-hover-color: #b3e5fc;
+        }
+
+        body[data-theme="light"] {
+            /* Light Mode colors */
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+            --header-color: #007bff;
+            --table-bg-color: #ffffff;
+            --table-header-bg: #e9ecef;
+            --table-border-color: #dee2e6;
+            --hover-bg-color: #f8f9fa;
+            --link-color: #007bff;
+            --link-hover-color: #0056b3;
+        }
+
+        body {
+            font-family: "Inter", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+
+        h3 {
+            color: var(--header-color);
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--table-header-bg);
+            padding-bottom: 5px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+            background: var(--table-bg-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--table-border-color);
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--header-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr {
+            background: var(--table-bg-color);
+        }
+
+        tr:hover {
+            background-color: var(--hover-bg-color);
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--link-hover-color);
+            text-decoration: underline;
+        }
+
+        #theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: var(--table-header-bg);
+            color: var(--header-color);
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            tr {
+                margin-bottom: 15px;
+                border: 1px solid var(--table-border-color);
+                border-radius: 8px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            }
+            td {
+                border: none;
+                border-bottom: 1px solid var(--table-border-color);
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+            td:last-child {
+                border-bottom: none;
+            }
+            td:before {
+                position: absolute;
+                left: 6px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+                color: var(--header-color);
+            }
+            td:nth-of-type(1):before { content: "No."; }
+            td:nth-of-type(2):before { content: "Problem"; }
+            td:nth-of-type(3):before { content: "ID"; }
+            td:nth-of-type(4):before { content: "Difficulty"; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+<button id="theme-toggle">Toggle Dark/Light Mode</button>
+
+<h1>70 Must-Know DSA Problems for Interviews</h1>
+
+<h3>String</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank">Longest Substring Without Repeating Characters</a></td><td>3</td><td>Medium</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/longest-palindromic-substring/" target="_blank">Longest Palindromic Substring</a></td><td>5</td><td>Medium</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/zigzag-conversion/" target="_blank">Zigzag Conversion</a></td><td>6</td><td>Medium</td></tr>
+        <tr><td>4</td><td><a href="https://leetcode.com/problems/multiply-strings/" target="_blank">Multiply Strings</a></td><td>43</td><td>Medium</td></tr>
+        <tr><td>5</td><td><a href="https://leetcode.com/problems/reorganize-string/" target="_blank">Reorganize String</a></td><td>767</td><td>Medium</td></tr>
+        <tr><td>6</td><td><a href="https://leetcode.com/problems/wildcard-matching/" target="_blank">Wildcard Matching</a></td><td>44</td><td>Hard</td></tr>
+        <tr><td>7</td><td><a href="https://leetcode.com/problems/edit-distance/" target="_blank">Edit Distance</a></td><td>72</td><td>Hard</td></tr>
+    </tbody>
+</table>
+
+<h3>Array</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/two-sum/" target="_blank">Two Sum</a></td><td>1</td><td>Easy</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/majority-element/" target="_blank">Majority Element</a></td><td>169</td><td>Easy</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/container-with-most-water/" target="_blank">Container With Most Water</a></td><td>11</td><td>Medium</td></tr>
+        <tr><td>4</td><td><a href="https://leetcode.com/problems/3sum/" target="_blank">3Sum</a></td><td>15</td><td>Medium</td></tr>
+        <tr><td>5</td><td><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank">Search in Rotated Sorted Array</a></td><td>33</td><td>Medium</td></tr>
+        <tr><td>6</td><td><a href="https://leetcode.com/problems/trapping-rain-water/" target="_blank">Trapping Rain Water</a></td><td>42</td><td>Medium</td></tr>
+        <tr><td>7</td><td><a href="https://leetcode.com/problems/jump-game/" target="_blank">Jump Game</a></td><td>55</td><td>Medium</td></tr>
+        <tr><td>8</td><td><a href="https://leetcode.com/problems/merge-intervals/" target="_blank">Merge Intervals</a></td><td>56</td><td>Medium</td></tr>
+        <tr><td>9</td><td><a href="https://leetcode.com/problems/longest-consecutive-sequence/" target="_blank">Longest Consecutive Sequence</a></td><td>128</td><td>Medium</td></tr>
+        <tr><td>10</td><td><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" target="_blank">Find Minimum in Rotated Sorted Array</a></td><td>153</td><td>Medium</td></tr>
+        <tr><td>11</td><td><a href="https://leetcode.com/problems/find-peak-element/" target="_blank">Find Peak Element</a></td><td>162</td><td>Medium</td></tr>
+        <tr><td>12</td><td><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank">Kth Largest Element in an Array</a></td><td>215</td><td>Medium</td></tr>
+        <tr><td>13</td><td><a href="https://leetcode.com/problems/product-of-array-except-self/" target="_blank">Product of Array Except Self</a></td><td>238</td><td>Medium</td></tr>
+        <tr><td>14</td><td><a href="https://leetcode.com/problems/sliding-window-maximum/" target="_blank">Sliding Window Maximum</a></td><td>239</td><td>Medium</td></tr>
+        <tr><td>15</td><td><a href="https://leetcode.com/problems/top-k-frequent-elements/" target="_blank">Top K Frequent Elements</a></td><td>347</td><td>Medium</td></tr>
+        <tr><td>16</td><td><a href="https://leetcode.com/problems/median-of-two-sorted-arrays/" target="_blank">Median of Two Sorted Arrays</a></td><td>4</td><td>Hard</td></tr>
+        <tr><td>17</td><td><a href="https://leetcode.com/problems/first-missing-positive/" target="_blank">First Missing Positive</a></td><td>41</td><td>Hard</td></tr>
+    </tbody>
+</table>
+
+<h3>Stack</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank">Valid Parentheses</a></td><td>20</td><td>Easy</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/min-stack/" target="_blank">Min Stack</a></td><td>155</td><td>Easy</td></tr>
+    </tbody>
+</table>
+
+<h3>Linked List</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank">Merge Two Sorted Lists</a></td><td>21</td><td>Easy</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" target="_blank">Remove Nth Node From End of List</a></td><td>19</td><td>Medium</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/merge-k-sorted-lists/" target="_blank">Merge k Sorted Lists</a></td><td>23</td><td>Medium</td></tr>
+        <tr><td>4</td><td><a href="https://leetcode.com/problems/swap-nodes-in-pairs/" target="_blank">Swap Nodes in Pairs</a></td><td>24</td><td>Medium</td></tr>
+        <tr><td>5</td><td><a href="https://leetcode.com/problems/reverse-nodes-in-k-group/" target="_blank">Reverse Nodes in k-Group</a></td><td>25</td><td>Medium</td></tr>
+    </tbody>
+</table>
+
+<h3>Tree</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank">Invert Binary Tree</a></td><td>226</td><td>Easy</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank">Binary Tree Level Order Traversal</a></td><td>102</td><td>Easy</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-bst/" target="_blank">Lowest Common Ancestor of a BST</a></td><td>235</td><td>Easy</td></tr>
+        <tr><td>4</td><td><a href="https://leetcode.com/problems/balanced-binary-tree/" target="_blank">Balanced Binary Tree</a></td><td>110</td><td>Easy</td></tr>
+        <tr><td>5</td><td><a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank">Diameter of Binary Tree</a></td><td>543</td><td>Easy</td></tr>
+        <tr><td>6</td><td><a href="https://leetcode.com/problems/count-complete-tree-nodes/" target="_blank">Count Complete Tree Nodes</a></td><td>222</td><td>Medium</td></tr>
+        <tr><td>7</td><td><a href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" target="_blank">Serialize and Deserialize Binary Tree</a></td><td>297</td><td>Medium</td></tr>
+    </tbody>
+</table>
+
+<h3>Graph</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/clone-graph/" target="_blank">Clone Graph</a></td><td>133</td><td>Medium</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/number-of-islands/" target="_blank">Number of Islands</a></td><td>200</td><td>Medium</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/course-schedule/" target="_blank">Course Schedule</a></td><td>207</td><td>Medium</td></tr>
+        <tr><td>4</td><td><a href="https://leetcode.com/problems/graph-valid-tree/" target="_blank">Graph Valid Tree</a></td><td>261</td><td>Medium</td></tr>
+        <tr><td>5</td><td><a href="https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/" target="_blank">Number of Connected Components in an Undirected Graph</a></td><td>323</td><td>Medium</td></tr>
+        <tr><td>6</td><td><a href="https://leetcode.com/problems/pacific-atlantic-water-flow/" target="_blank">Pacific Atlantic Water Flow</a></td><td>417</td><td>Medium</td></tr>
+        <tr><td>7</td><td><a href="https://leetcode.com/problems/word-ladder/" target="_blank">Word Ladder</a></td><td>127</td><td>Hard</td></tr>
+        <tr><td>8</td><td><a href="https://leetcode.com/problems/alien-dictionary/" target="_blank">Alien Dictionary</a></td><td>269</td><td>Hard</td></tr>
+    </tbody>
+</table>
+
+<h3>Binary Search</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank">Search in Rotated Sorted Array</a></td><td>33</td><td>Medium</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" target="_blank">Find Minimum in Rotated Sorted Array</a></td><td>153</td><td>Medium</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/find-peak-element/" target="_blank">Find Peak Element</a></td><td>162</td><td>Medium</td></tr>
+        <tr><td>4</td><td><a href="https://leetcode.com/problems/count-complete-tree-nodes/" target="_blank">Count Complete Tree Nodes</a></td><td>222</td><td>Medium</td></tr>
+        <tr><td>5</td><td><a href="https://leetcode.com/problems/longest-increasing-subsequence/" target="_blank">Longest Increasing Subsequence</a></td><td>300</td><td>Medium</td></tr>
+        <tr><td>6</td><td><a href="https://leetcode.com/problems/median-of-two-sorted-arrays/" target="_blank">Median of Two Sorted Arrays</a></td><td>4</td><td>Hard</td></tr>
+    </tbody>
+</table>
+
+<h3>Dynamic Programming</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/word-break/" target="_blank">Word Break</a></td><td>139</td><td>Medium</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/house-robber/" target="_blank">House Robber</a></td><td>198</td><td>Medium</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/maximal-square/" target="_blank">Maximal Square</a></td><td>221</td><td>Medium</td></tr>
+        <tr><td>4</td><td><a href="https://leetcode.com/problems/longest-increasing-subsequence/" target="_blank">Longest Increasing Subsequence</a></td><td>300</td><td>Medium</td></tr>
+        <tr><td>5</td><td><a href="https://leetcode.com/problems/wildcard-matching/" target="_blank">Wildcard Matching</a></td><td>44</td><td>Hard</td></tr>
+        <tr><td>6</td><td><a href="https://leetcode.com/problems/edit-distance/" target="_blank">Edit Distance</a></td><td>72</td><td>Hard</td></tr>
+        <tr><td>7</td><td><a href="https://leetcode.com/problems/burst-balloons/" target="_blank">Burst Balloons</a></td><td>312</td><td>Hard</td></tr>
+        <tr><td>8</td><td><a href="https://leetcode.com/problems/russian-doll-envelopes/" target="_blank">Russian Doll Envelopes</a></td><td>354</td><td>Hard</td></tr>
+    </tbody>
+</table>
+
+<h3>Backtracking</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/" target="_blank">Letter Combinations of a Phone Number</a></td><td>17</td><td>Medium</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/generate-parentheses/" target="_blank">Generate Parentheses</a></td><td>22</td><td>Medium</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/combination-sum/" target="_blank">Combination Sum</a></td><td>39</td><td>Medium</td></tr>
+    </tbody>
+</table>
+
+<h3>Design</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+</thead>
+<tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/min-stack/" target="_blank">Min Stack</a></td><td>155</td><td>Easy</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/lru-cache/" target="_blank">LRU Cache</a></td><td>146</td><td>Medium</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/implement-trie-(prefix-tree)/" target="_blank">Implement Trie (Prefix Tree)</a></td><td>208</td><td>Medium</td></tr>
+        <tr><td>4</td><td><a href="https://leetcode.com/problems/design-add-and-search-words-data-structure/" target="_blank">Design Add and Search Words Data Structure</a></td><td>211</td><td>Medium</td></tr>
+        <tr><td>5</td><td><a href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" target="_blank">Serialize and Deserialize Binary Tree</a></td><td>297</td><td>Medium</td></tr>
+        <tr><td>6</td><td><a href="https://leetcode.com/problems/randomizedset/" target="_blank">RandomizedSet</a></td><td>380</td><td>Medium</td></tr>
+    </tbody>
+</table>
+
+<h3>Greedy</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Problem</th>
+            <th>LeetCode ID</th>
+            <th>Difficulty</th>
+        </tr>
+</thead>
+<tbody>
+        <tr><td>1</td><td><a href="https://leetcode.com/problems/integer-to-roman/" target="_blank">Integer to Roman</a></td><td>12</td><td>Medium</td></tr>
+        <tr><td>2</td><td><a href="https://leetcode.com/problems/jump-game/" target="_blank">Jump Game</a></td><td>55</td><td>Medium</td></tr>
+        <tr><td>3</td><td><a href="https://leetcode.com/problems/task-scheduler/" target="_blank">Task Scheduler</a></td><td>621</td><td>Medium</td></tr>
+        <tr><td>4</td><td><a href="https://leetcode.com/problems/reorganize-string/" target="_blank">Reorganize String</a></td><td>767</td><td>Medium</td></tr>
+    </tbody>
+</table>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleButton = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        body.setAttribute('data-theme', currentTheme);
+
+        toggleButton.addEventListener('click', () => {
+            let newTheme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+    });
+</script>
+
+</body>
+</html>
